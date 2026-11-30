@@ -1,5 +1,4 @@
 
-# Resolution in Propositional Logic
 
 def resolution(kb, query):
 
