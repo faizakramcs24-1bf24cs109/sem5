@@ -1,0 +1,2 @@
+Best Path: [2, np.int64(3), np.int64(1), np.int64(0)]
+Shortest Distance: 10
