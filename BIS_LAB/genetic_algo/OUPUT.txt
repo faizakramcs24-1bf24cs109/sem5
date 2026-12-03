@@ -1,0 +1,6 @@
+Best fitness: 39.0
+Best movement sequence:
+['Right', 'Right', 'Up', 'Up', 'Down', 'Right', 'Right', 'Right', 'Right', 'Down', 'Right', 'Right', 'Down', 'Right', 'Right', 'Right', 'Right', 'Left', 'Left', 'Up']
+Dirty cells: 4
+Cells cleaned: 4
+Coverage: 100.0 %
