@@ -1,40 +1,39 @@
-capacity = int(input("Enter bucket capacity: "))
-rate = int(input("Enter output rate: "))
-n = int(input("Enter number of time intervals: "))
+capacity = 5
+rate = 2
+packets = [3, 4, 5, 1, 4]
 
 bucket = 0
+total_sent = 0
 total_dropped = 0
-total_transmitted = 0
 
-print("Time | Incoming | Accepted | Dropped | Transmitted | Remaining")
+print("Time | Incoming | Accepted | Dropped | Sent | Remaining")
 
-for t in range(1, n + 1):
-
-    incoming = int(input("Enter incoming packets: "))
+for t, incoming in enumerate(packets, 1):
 
     accepted = min(incoming, capacity - bucket)
     dropped = incoming - accepted
 
     bucket += accepted
 
-    transmitted = min(bucket, rate)
-    bucket -= transmitted
+    sent = min(bucket, rate)
+    bucket -= sent
 
+    total_sent += sent
     total_dropped += dropped
-    total_transmitted += transmitted
 
-    print(t, incoming, accepted, dropped, transmitted, bucket, sep=" | ")
+    print(t, incoming, accepted, dropped,
+          sent, bucket, sep=" | ")
 
-t = n
+t = len(packets)
 
 while bucket > 0:
     t += 1
 
-    transmitted = min(bucket, rate)
-    bucket -= transmitted
-    total_transmitted += transmitted
+    sent = min(bucket, rate)
+    bucket -= sent
+    total_sent += sent
 
-    print(t, 0, 0, 0, transmitted, bucket, sep=" | ")
+    print(t, 0, 0, 0, sent, bucket, sep=" | ")
 
-print("Total packets transmitted:", total_transmitted)
+print("Total packets transmitted:", total_sent)
 print("Total packets dropped:", total_dropped)
